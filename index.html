@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b59">
+  <meta name="description" content="Descubre un mensaje bíblico para tu vida. Iglesia Evangélica Bautista Nueva Vida.">
+  <title>Descubre tu mensaje | Iglesia Nueva Vida</title>
+  <link rel="icon" href="img/logo-iglesia.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <img src="img/logo-iglesia.png" alt="Logo de la Iglesia Evangélica Bautista Nueva Vida" class="church-logo">
+    <div class="brand">
+      <span class="eyebrow">IGLESIA EVANGÉLICA BAUTISTA</span>
+      <strong>NUEVA VIDA</strong>
+    </div>
+    <button class="theme-switch" id="themeToggle" type="button" aria-label="Activar vista oscura" aria-pressed="false">
+      <span class="switch-track"><span class="switch-thumb"></span></span>
+      <span class="switch-label" id="themeLabel">MODO CLARO</span>
+    </button>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="inicio">
+      <div class="hero-glow"></div>
+      <span class="pill">✦ JUEGO BÍBLICO ✦</span>
+      <h1>Descubre tu <em>mensaje</em></h1>
+      <p class="hero-copy">Una letra puede llevarte a una historia, una promesa y una palabra para reflexionar.</p>
+      <div class="open-bible" aria-hidden="true">
+        <span class="book-symbol">✧</span>
+        <span>LA PALABRA DE DIOS</span>
+        <span class="book-line"></span>
+      </div>
+      <button class="primary-button" id="startButton">Iniciar juego <span>→</span></button>
+      <p class="small-note">Tómate un momento y descubre tu mensaje bíblico.</p>
+    </section>
+
+    <section class="game-card hidden" id="gameSection" aria-labelledby="gameTitle">
+      <div class="section-kicker">TU MOMENTO CON LA PALABRA</div>
+      <h2 id="gameTitle">¿Con qué letra comienza tu nombre?</h2>
+      <p class="section-copy">Escribe solamente la inicial de tu nombre.</p>
+      <form id="letterForm">
+        <label class="sr-only" for="initialInput">Inicial de tu nombre</label>
+        <input id="initialInput" type="text" maxlength="1" autocomplete="off" placeholder="A" required>
+        <small id="inputHint">Por ejemplo: si te llamas Jonatan, escribe J.</small>
+        <button class="primary-button full-button" type="submit">Continuar a la ruleta <span>→</span></button>
+      </form>
+      <button class="text-button" id="backButton">← Volver al inicio</button>
+    </section>
+
+
+    <section class="roulette-card hidden" id="rouletteSection" aria-labelledby="rouletteTitle">
+      <div class="section-kicker">¡QUE COMIENCE EL JUEGO!</div>
+      <h2 id="rouletteTitle">La ruleta de tu inicial</h2>
+      <p class="section-copy" id="rouletteSubtitle">Gira la ruleta y descubre qué mensaje bíblico te espera.</p>
+      <div class="wheel-wrap">
+        <div class="wheel-pointer" aria-hidden="true">▼</div>
+        <div class="wheel" id="wheel">
+          <div class="wheel-labels" id="wheelLabels"></div>
+          <div class="wheel-center">NUEVA<br>VIDA</div>
+        </div>
+      </div>
+      <div class="spin-actions">
+        <button class="primary-button" id="startSpin" type="button">Iniciar <span>▶</span></button>
+        <button class="primary-button stop-button hidden" id="stopSpin" type="button">Detener <span>■</span></button>
+      </div>
+      <p class="small-note roulette-note" id="rouletteHint">Cuando estés listo, presiona INICIAR.</p>
+      <button class="text-button" id="changeLetterButton" type="button">← Cambiar inicial</button>
+    </section>
+
+    <section class="result-card hidden" id="resultSection" aria-live="polite">
+      <div class="result-top">
+        <span class="pill pill-gold">TU MENSAJE BÍBLICO</span>
+        <div class="letter-orb" id="resultLetter">J</div>
+        <div class="result-label" id="resultKind">PERSONAJE BÍBLICO</div>
+        <h2 id="resultName">Jeremías</h2>
+        <p id="resultIntro" class="result-intro"></p>
+      </div>
+      <div class="scripture-box">
+        <div class="scripture-label">PALABRA PARA TI</div>
+        <h3 id="verseReference">Jeremías 29:11</h3>
+        <p id="verseText"></p>
+        <span class="translation">Reina-Valera 1960</span>
+      </div>
+      <div class="reflection">
+        <h3><span>✧</span> Reflexión</h3>
+        <p id="reflectionText"></p>
+      </div>
+      <div class="question-box">
+        <span class="question-mark">?</span>
+        <div>
+          <strong>Para pensar</strong>
+          <p id="reflectionQuestion"></p>
+        </div>
+      </div>
+      <p class="reference-note" id="referenceNote"></p>
+      <div class="result-actions">
+        <button class="primary-button" id="playAgainButton">Jugar otra vez <span>↻</span></button>
+        <button class="text-button" id="homeButton">Volver al inicio</button>
+      </div>
+    </section>
+
+    <footer>
+      <p>“Lámpara es a mis pies tu palabra, y lumbrera a mi camino.”</p>
+      <strong>Salmos 119:105</strong>
+      <span class="footer-name">IGLESIA NUEVA VIDA · FUND. 1 MAYO 1983</span>
+    </footer>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>
